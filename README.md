@@ -92,37 +92,46 @@ need `heimdall` and `adb`. **Installing wipes all data.**
    answer *Yes*.
 7. Choose *Reboot system now*. The first boot takes a few minutes.
 
+Each release comes as two builds: `lineage-24.0-*-UNOFFICIAL-gts6l.zip`, and
+`lineage-24.0-*-UNOFFICIAL-KSU-gts6l.zip` with KernelSU-Next (root) built into the kernel.
+Install either one the same way. Both are signed with the same keys, so you can switch
+between them by sideloading the other one; the Updater stays with the variant you run.
+
 Updates keep data and GApps. Install them through Settings > System > Updater, or by
 sideload: reboot to recovery (`adb reboot recovery`, or *Restart* > *Recovery* in the power
 menu with *Advanced restart* enabled in Developer options) and repeat step 5. Flashing
 `recovery.img` again is only needed for a new install.
 
 This repository is the entry point: the `repo` manifest, the build environment and the
-install notes. The code lives in three other repositories:
+install notes. The code lives in four other repositories:
 
 | Repository | Path in the source tree | Contents |
 |---|---|---|
 | `android_device_samsung_gts6l` | `device/samsung/gts6l` | Tablet-specific configuration: display, speakers, thermal limits, fingerprint, S Pen |
 | `android_device_samsung_sm8150-common` | `device/samsung/sm8150-common` | Configuration shared by Samsung Snapdragon 855 devices |
-| `android_kernel_samsung_sm8150` | `kernel/samsung/sm8150` | Samsung 4.14 kernel, merged up to 4.14.357 |
+| `android_kernel_samsung_sm8150` | `kernel/samsung/sm8150` | Samsung 4.14 kernel, merged up to 4.14.357. Branch `lineage-24.0-ksu` (checked out at `kernel/samsung/sm8150-ksu`) adds KernelSU-Next for the KSU variant |
+| `android_hardware_samsung` | `hardware/samsung` | LineageOS `hardware/samsung` plus the commits that run Samsung's Sound Booster on the four speakers |
 
-Everything else is unmodified LineageOS 24.0; the port needs no platform patches.
+Everything else is unmodified LineageOS 24.0.
 
 ## Status
 
 Tested on one SM-T865 with the T865XXU6DXE1 bootloader and firmware, as of the
-`gts6l-24.0-20261128` release. The list follows the functions LineageOS requires of its
+`gts6l-24.0-20261129` release. The list follows the functions LineageOS requires of its
 official devices, plus what else this tablet has.
 
 ### Works as on stock
 
 | Function | Notes |
 |---|---|
-| Display | Stock resolution and density; brightness from 2 to 360 nits on the stock curve, automatic brightness, sunlight boost to 500 nits, reduced when the tablet gets hot as on stock |
+| Display | Stock resolution and density; brightness from 2 to 360 nits on the stock curve, automatic brightness, sunlight boost to 500 nits, reduced when the tablet gets hot as on stock; HDR10 video; automatic colour mode by default |
 | Touch screen | Including double-tap to wake |
 | S Pen | Writing, pressure, tilt, hover, side button. Samsung's S Pen software (Air Command, Air Actions) is not included |
 | Book cover | Sleeps and wakes the tablet |
-| Speakers | All four, rotation aware; Samsung's amplifier tuning and stock EQ curve. No Dolby Atmos |
+| Speakers | All four, with Samsung's audio HAL and Sound Booster and the stock tuning: rotation aware, volume-dependent compression as on stock. Sound Booster processes media; ringtones, notifications and low-latency sounds play without it. No Dolby Atmos |
+| Microphones | Samsung's audio HAL with the stock calibration (ACDB) |
+| Performance | Samsung's CPU, scheduler, memory bus, L3 cache, GPU and storage boosts for touch and app launch |
+| Widevine | L1 |
 | USB-C audio | Digital USB-C headphones and DACs. Passive analog adapters do not work, as on stock (no analog switch in the hardware) |
 | Wi-Fi | Including WPA3 |
 | GPS | |
@@ -137,14 +146,11 @@ official devices, plus what else this tablet has.
 | Function | Notes |
 |---|---|
 | Cameras | Front, rear and ultra-wide, photo and video, with Samsung's camera driver and tuning. Samsung's image processing (multi-frame HDR, night mode, scene optimiser) and camera modes are part of its camera app and missing |
-| Performance | Samsung's CPU and scheduler boosts for touch and app launch; its memory bus, cache and storage boosts are not included, so launches can be a few percent slower. GPU clocking as on stock |
 | Bluetooth | Pairing and audio with SBC, AAC, aptX, aptX HD and LDAC. No aptX Adaptive: it needs Bluetooth audio offload, which LineageOS cannot use with this controller |
 | Wi-Fi hotspot | WPA2 only; WPA3 is not offered because clients fail to connect with it |
-| Microphones | Recording works, but without stock echo cancellation and noise suppression: the stock Qualcomm audio calibration (ACDB) is made for Samsung's audio HAL and broke playback with the open-source one. Volume steps may differ slightly from stock |
 | LiveDisplay | Samsung screen modes, outdoor (sunlight) mode and adaptive backlight; colour calibration is not offered |
 | Fingerprint sensor | Works, but the whole panel brightens while the sensor is lit (stock hides this with a dimming layer) |
 | Grip sensors | Work, but nothing uses them: stock lowers the radio transmit power while the tablet is held |
-| Widevine | L3 only |
 
 ### Not working
 
@@ -157,7 +163,7 @@ official devices, plus what else this tablet has.
 
 Calls, mobile data, SMS and emergency calls (no working SIM); exFAT microSD cards and
 adoptable storage; MTP file transfer; USB and Bluetooth tethering; USB-C display output;
-HDR10 playback; hardware video encoding; fast charging and charging
+hardware video encoding; fast charging and charging
 control; the keyboard cover.
 
 The full comparison with the LineageOS requirements, item by item:
@@ -200,6 +206,7 @@ Then build:
     lunch lineage_gts6l-cp2a-userdebug
     m bacon
 
+For the KSU variant, build with `TARGET_UNOFFICIAL_BUILD_ID=KSU m bacon` instead.
 A build made this way is signed with the public AOSP test keys, see *Security notes*.
 
 ### Rebuilding a release
@@ -211,11 +218,11 @@ them, clone this repository somewhere outside `.repo` (not into `.repo/local_man
 the pinned manifest is complete) and:
 
     repo init -u https://github.com/LineageOS/android.git -b lineage-24.0 --git-lfs
-    cp /path/to/local_manifests/releases/gts6l-24.0-20261128.xml .repo/manifests/
-    repo init -m gts6l-24.0-20261128.xml
+    cp /path/to/local_manifests/releases/gts6l-24.0-20261129.xml .repo/manifests/
+    repo init -m gts6l-24.0-20261129.xml
     repo sync
     /path/to/local_manifests/extract-stock-blobs.sh . /path/to/T865XXU6DXE1-firmware.zip
-    (cd vendor/samsung && sha256sum -c --quiet /path/to/local_manifests/releases/gts6l-24.0-20261128.blobs.sha256)
+    (cd vendor/samsung && sha256sum -c --quiet /path/to/local_manifests/releases/gts6l-24.0-20261129.blobs.sha256)
 
 The pinned manifest has not been tested with a fresh `repo sync`.
 
@@ -249,7 +256,8 @@ trees list the files under other terms in their `NOTICE`; the kernel is GPL-2.0.
 ## Updates
 
 The Updater app reads `updates/gts6l.json` from this repository. From
-`gts6l-24.0-20261128` on, it lists each release signed with the release keys; updates can always be installed from recovery as described above.
+`gts6l-24.0-20261128` on, it lists each release signed with the release keys; the KSU
+variant reads `updates/gts6l-ksu.json` (from `gts6l-24.0-20261129` on); updates can always be installed from recovery as described above.
 
 ## Layout notes
 
