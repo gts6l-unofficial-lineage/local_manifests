@@ -26,26 +26,24 @@ Working like Stock:
 - S-Pen Button, Pressure, Tilt (no Samsung Software though)
 - Sensors (gyro, accelerometer, magnetometer, light)
 - Battery Life feels same as stock (idle drain and in use)
-- Auto Brightness (Sun Brightness Boost is locked behind brightness sensor + Thermal Limits like stock; Max Brightness could easily be unlocked, but will shorten the display lifespan)
 - Fingerprint Sensor
+- Widevine L1
+- Microphones
+- Display (Color, Auto Brightness, Sun Boost, HDR)
+- Performance: CPU Governor, CPU/GPU/Mem/UFS Boost
 
 Works, but not exactly like stock
 
 - Cameras (missing image/video processing)
-- Performance is equal to stock minus a few nits (governor is same as stock, cpu boost works, still missing minor clock boosts for gpu/cache/mem)
 - Bluetooth audio (missing codec: aptx Adaptive)
 - Hotspot (missing WPA3)
-- Microphones (no postprocessing)
-- Display Color modes/Sun Mode (calibration is not exactly like stock)
 
 Nits (minor issues):
 
 - Reading Fingerprint Sensor brightens the whole screen
-- Some SELinux denials to be fixed (e.g. fingerprint reader wants battery temperature for better matching)
 
 Broken:
 
-- Widevine
 - Play Integrity (as all Lineage ROMs) 
 
 Untested:
@@ -54,7 +52,6 @@ Untested:
 - Anything related to microSD Cards
 - MTP
 - USB/Bluetooth Tethering
-- HDR10 Video
 - Hardware Video Encoders
 - Display Out over USB-C
 
