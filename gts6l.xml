@@ -11,6 +11,10 @@
            remote="gts6l" revision="lineage-24.0" />
   <project path="kernel/samsung/sm8150" name="android_kernel_samsung_sm8150"
            remote="gts6l" revision="lineage-24.0" />
+  <!-- the same kernel plus KernelSU-Next, for the KSU variant only
+       (TARGET_UNOFFICIAL_BUILD_ID=KSU) -->
+  <project path="kernel/samsung/sm8150-ksu" name="android_kernel_samsung_sm8150"
+           remote="gts6l" revision="lineage-24.0-ksu" />
 
   <!-- LineageOS hardware/samsung plus the Sound Booster commits this port
        needs (git log LineageOS/lineage-24.0..lineage-24.0 in the fork) -->
