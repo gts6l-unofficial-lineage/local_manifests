@@ -7,7 +7,7 @@ Source: [LineageOS Device Support Requirements](https://github.com/LineageOS/cha
 (as of 2026-11-27, licensed CC-BY-3.0). The requirement texts are shortened; the original
 is authoritative. MUST / SHOULD / MAY are used as in that document.
 
-State: the `gts6l-24.0-20261128` release, checked on one SM-T865 (T865XXU6DXE1).
+State: the `gts6l-24.0-20261129` release, checked on one SM-T865 (T865XXU6DXE1).
 
 - `[x]` met and checked on the tablet or in the tree
 - `[ ]` not met, or not tested; the note says which
@@ -17,7 +17,7 @@ State: the `gts6l-24.0-20261128` release, checked on one SM-T865 (T865XXU6DXE1).
 
 | Requirement | State |
 |---|---|
-| In-call audio | Untested (no SIM); microphones record, but without stock echo cancellation |
+| In-call audio | Untested (no SIM); microphones record through Samsung's audio HAL with the stock calibration |
 | Mobile data, calls, emergency calls | Untested (no SIM) |
 | Wi-Fi and Bluetooth MAC address as on stock | Not compared with stock |
 | USB tethering, MTP | Untested |
@@ -34,9 +34,9 @@ State: the `gts6l-24.0-20261128` release, checked on one SM-T865 (T865XXU6DXE1).
 
 ### Audio
 
-- [x] MUST play media audio. Four speakers, rotation aware.
+- [x] MUST play media audio. Four speakers, rotation aware, with Samsung's Sound Booster as on stock.
 - [ ] Tablets capable of calls MUST support in-call and speaker audio. **Untested** (no SIM); the microphones record.
-- [ ] SHOULD support additional audio configuration (echo cancellation, extra microphones). **Not met**: the stock Qualcomm calibration (ACDB) is not loaded; it is made for Samsung's audio HAL and broke playback with the open-source one.
+- [x] SHOULD support additional audio configuration (echo cancellation, extra microphones). Samsung's audio HAL with the stock Qualcomm calibration (ACDB).
 - [ ] MUST support the other audio outputs of stock:
   - [x] Bluetooth: A2DP checked with SBC, AAC, aptX, aptX HD and LDAC.
   - [x] USB-C: digital headphones and DACs. Analog adapters are not supported by the hardware, as on stock.
@@ -96,7 +96,7 @@ State: the `gts6l-24.0-20261128` release, checked on one SM-T865 (T865XXU6DXE1).
 - [x] MUST use the stock resolution (1600x2560).
 - [x] SHOULD use the stock density (360).
 - [ ] SHOULD support USB display output (DisplayPort over USB-C). **Untested.**
-- [ ] SHOULD support HDR10 playback. **Untested.**
+- [x] SHOULD support HDR10 playback.
 
 ### NFC, IR
 
