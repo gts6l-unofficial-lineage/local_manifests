@@ -1,0 +1,17 @@
+[
+  {
+    "datetime": 1796479969,
+    "files": [
+      {
+        "filename": "lineage-24.0-20261205-UNOFFICIAL-KSU-gts6lwifi.zip",
+        "os_patch_level": "2026-11-01",
+        "os_sdk_level": 37,
+        "sha256": "e78cae3822ccbf1dfe6b7c3d4460a344a0e54344d1ece54a9690f3239baa08cd",
+        "size": 1153031719,
+        "url": "https://github.com/gts6l-unofficial-lineage/local_manifests/releases/download/gts6l-24.0-20261205/lineage-24.0-20261205-UNOFFICIAL-KSU-gts6lwifi.zip"
+      }
+    ],
+    "type": "UNOFFICIAL",
+    "version": "24.0"
+  }
+]
