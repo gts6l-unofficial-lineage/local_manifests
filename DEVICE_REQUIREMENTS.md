@@ -1,4 +1,4 @@
-# LineageOS device support requirements: checklist for gts6l
+# LineageOS device support requirements: checklist for gts6l and gts6lwifi
 
 This port is unofficial. The list below measures it against the requirements LineageOS
 sets for its official devices, to show what is missing and what has never been tested.
@@ -7,22 +7,25 @@ Source: [LineageOS Device Support Requirements](https://github.com/LineageOS/cha
 (as of 2026-11-27, licensed CC-BY-3.0). The requirement texts are shortened; the original
 is authoritative. MUST / SHOULD / MAY are used as in that document.
 
-State: the `gts6l-24.0-20261129` release, checked on one SM-T865 (T865XXU6DXE1).
+State: the `gts6l-24.0-20261205` release, checked on one SM-T865 (`gts6l`, T865XXU6DXE1).
+The Wi-Fi model SM-T860 (`gts6lwifi`, one tablet on T860XXS5DWH1) runs the same code
+without the mobile radio: the items apply to it as well unless a note says otherwise, but
+on it only installation, boot, Wi-Fi, Google apps and the KernelSU-Next variant have been
+checked so far, with this release's build. For the SM-T860 every other `[x]` below means "met on the SM-T865".
 
 - `[x]` met and checked on the tablet or in the tree
 - `[ ]` not met, or not tested; the note says which
-- **n/a** the tablet does not have the hardware, or the rule cannot apply to an unofficial port
+- **n/a** the tablet (or the named model) does not have the hardware, or the rule cannot apply to an unofficial port
 
 ## Open MUST items
 
 | Requirement | State |
 |---|---|
-| In-call audio | Untested (no SIM); microphones record through Samsung's audio HAL with the stock calibration |
-| Mobile data, calls, emergency calls | Untested (no SIM) |
-| Wi-Fi and Bluetooth MAC address as on stock | Not compared with stock |
+| In-call audio | SM-T865: untested (no SIM); microphones record through Samsung's audio HAL with the stock calibration. SM-T860: n/a |
+| Mobile data, calls, emergency calls | SM-T865: untested (no SIM). SM-T860: n/a |
+| SM-T860 as a whole | Most functions not yet checked one by one on that model |
 | USB tethering, MTP | Untested |
-| Hardware video encoding | Untested |
-| Firmware assert | Missing: the build installs on any firmware |
+| Firmware assert | Missing: the build installs on any firmware (it does check the model) |
 | `lineage.dependencies` | Names repositories that are not in the LineageOS organisation |
 | Copyright headers | Port-written files name their author, not The LineageOS Project |
 
@@ -34,8 +37,8 @@ State: the `gts6l-24.0-20261129` release, checked on one SM-T865 (T865XXU6DXE1).
 
 ### Audio
 
-- [x] MUST play media audio. Four speakers, rotation aware, with Samsung's Sound Booster as on stock.
-- [ ] Tablets capable of calls MUST support in-call and speaker audio. **Untested** (no SIM); the microphones record.
+- [x] MUST play media audio. Four speakers, rotation aware, with Samsung's Sound Booster as on stock (the engine stock uses for each output); 5.1 audio is mixed down with all its channels.
+- [ ] Tablets capable of calls MUST support in-call and speaker audio. **Untested** (no SIM); the microphones record. **n/a** on the SM-T860.
 - [x] SHOULD support additional audio configuration (echo cancellation, extra microphones). Samsung's audio HAL with the stock Qualcomm calibration (ACDB).
 - [ ] MUST support the other audio outputs of stock:
   - [x] Bluetooth: A2DP checked with SBC, AAC, aptX, aptX HD and LDAC.
@@ -43,6 +46,8 @@ State: the `gts6l-24.0-20261129` release, checked on one SM-T865 (T865XXU6DXE1).
 - **n/a** FM radio: not present.
 
 ### RIL
+
+**n/a** on the SM-T860 (no modem; built as a Wi-Fi only product without the radio services).
 
 - [ ] MUST support calls and data. **Untested** (no SIM); the modem services start.
 - [ ] MUST support emergency calls with a SIM. **Untested**.
@@ -57,8 +62,8 @@ State: the `gts6l-24.0-20261129` release, checked on one SM-T865 (T865XXU6DXE1).
 ### Wi-Fi
 
 - [x] MUST support Wi-Fi. Including WPA3.
-- [ ] MUST report the same MAC address as stock. **Not compared.**
-- [x] MUST support Wi-Fi tethering. WPA2; WPA3 is not offered for the hotspot because clients fail the handshake with it.
+- [x] MUST report the same MAC address as stock. The stock MAC loader is shipped unchanged; on the SM-T865 the kernel uses the factory address from the EFS partition (networks get Android's randomised per-network address unless that is switched off).
+- [x] MUST support Wi-Fi tethering. WPA2, as on stock (Samsung switches WPA3 off for the hotspot on this model).
 
 ### USB
 
@@ -72,9 +77,9 @@ State: the `gts6l-24.0-20261129` release, checked on one SM-T865 (T865XXU6DXE1).
 ### Bluetooth
 
 - [x] MUST support Bluetooth. Pairing and audio checked.
-- [ ] MUST report the same MAC address as stock. **Not compared.**
+- [x] MUST report the same MAC address as stock. The factory address from the EFS partition, checked on the SM-T865.
 - [ ] SHOULD support Bluetooth tethering. **Untested.**
-- [ ] SHOULD support the aptX variants stock supports (aptX, aptX HD, aptX Adaptive, aptX TWS+). aptX and aptX HD checked. **aptX Adaptive not met**: LineageOS supports it only through Bluetooth audio offload, which this controller does not report. aptX TWS+ untested.
+- [x] SHOULD support the aptX variants stock supports. Stock has aptX only of these; aptX and aptX HD work here. aptX Adaptive and aptX TWS+ are not in stock either.
 
 ### Camera
 
@@ -89,14 +94,14 @@ State: the `gts6l-24.0-20261129` release, checked on one SM-T865 (T865XXU6DXE1).
 ### Codecs
 
 - [x] MUST support hardware decoding of the non-proprietary codecs of stock. Playback checked; not every codec individually.
-- [ ] MUST support hardware encoding. **Untested.**
+- [x] MUST support hardware encoding. H.264 checked with the hardware encoder (screen recording). Four of the seven encoders of the stock list are built (H.264, HEVC, HEVC CQ, VP8), the others not checked one by one; H.263, MPEG-4 and HEIC fall back to software.
 
 ### Display
 
 - [x] MUST use the stock resolution (1600x2560).
 - [x] SHOULD use the stock density (360).
 - [ ] SHOULD support USB display output (DisplayPort over USB-C). **Untested.**
-- [x] SHOULD support HDR10 playback.
+- [x] SHOULD support HDR10 playback. HDR10 and HDR10+ at up to 500 nits with per-scene HDR10+ tone mapping, also with Widevine L1 (Prime Video). The panel's HDR mode is chosen per content as on stock: HDR10+ the HDR10+ mode (with dithering), HDR10 mastered above 1000 nits and HLG the general HDR mode, other HDR10 the calibrated 1000-nit mode. Dark HDR10+ scenes showed banding in earlier testing with the HDR10+ mode; with dithering it has not been compared on enough material yet. No Dolby Vision decoder, as on stock.
 
 ### NFC, IR
 
@@ -104,7 +109,7 @@ State: the `gts6l-24.0-20261129` release, checked on one SM-T865 (T865XXU6DXE1).
 
 ### Fingerprint sensor
 
-- [x] MUST support the fingerprint sensor (optical, under the display; lighting it raises the brightness of the whole panel, which stock hides with a dimming layer).
+- [x] MUST support the fingerprint sensor (optical, under the display). The circle is lit at 500 nits and the rest of the screen is dimmed back to its brightness, as on stock; colourful content there shifts colour slightly while the finger is on the sensor, which stock does not show.
 
 ### SD card
 
@@ -122,7 +127,7 @@ State: the `gts6l-24.0-20261129` release, checked on one SM-T865 (T865XXU6DXE1).
 ### Accessories
 
 - [x] SHOULD support proprietary accessories: S Pen and book cover work.
-- [ ] S Pen Bluetooth remote ("air actions"), keyboard cover, DeX. **Untested.**
+- [ ] S Pen Bluetooth remote: LineageOS S Pen Air Gestures is included (off by default; unlike stock it needs Bluetooth on) but **does not connect** (tested on the SM-T865): no remote button, air gestures, battery level or pen charging over Bluetooth. Writing, pressure, hover, tilt and the side button near the screen (within about 1 cm) work. Keyboard cover: **untested**. DeX: Samsung software, not available.
 
 ### Hardware deviations
 
@@ -132,9 +137,9 @@ State: the `gts6l-24.0-20261129` release, checked on one SM-T865 (T865XXU6DXE1).
 
 ### Device tree structure
 
-- [ ] MUST use a codename not used by an official device. `gts6l`: **not verified** against the LineageOS device list.
-- [x] MUST have a `lineage_gts6l` makefile.
-- [ ] MUST have a `lineage.dependencies` that works with `breakfast` and names only LineageOS repositories. **Not met**: the common tree and the kernel are not in the LineageOS organisation; the manifest in this repository replaces it.
+- [ ] MUST use a codename not used by an official device. `gts6l`, `gts6lwifi`: **not verified** against the LineageOS device list.
+- [x] MUST have a `lineage_<codename>` makefile: `lineage_gts6l`, `lineage_gts6lwifi`.
+- [ ] MUST have a `lineage.dependencies` that works with `breakfast` and names only LineageOS repositories. **Not met**: the common tree and the kernel are not in the LineageOS organisation, and `hardware/samsung` and the display HAL (`hardware/qcom-caf/sm8150/display`) come from this port's forks; the manifest in this repository replaces them.
 
 ### Build type
 
@@ -142,7 +147,7 @@ State: the `gts6l-24.0-20261129` release, checked on one SM-T865 (T865XXU6DXE1).
 
 ### Kernel
 
-- [x] MUST NOT ship a prebuilt kernel. Built from source (4.14.357).
+- [x] MUST NOT ship a prebuilt kernel. Built from source (4.14.357), one source for both models.
 - [x] MUST NOT implement wake gestures without hardware support. Double-tap uses the touch controller's own function (`aot_enable`).
 - [x] MUST NOT force fast charging over USB.
 - [x] CPU and GPU clocks and voltages as on stock. Not changed by this port.
@@ -163,7 +168,7 @@ State: the `gts6l-24.0-20261129` release, checked on one SM-T865 (T865XXU6DXE1).
 
 ### Updater
 
-- [x] MUST support updates through the Updater app and the documented recovery. Both checked: recovery sideload, and an update from `20261127` to `20261128` through the Updater app.
+- [x] MUST support updates through the Updater app and the documented recovery. Both checked on the SM-T865: recovery sideload, and an update from `20261127` to `20261128` through the Updater app. SM-T860: recovery sideload checked; the Updater has had no update to offer yet.
 
 ### FRP
 
@@ -181,20 +186,20 @@ State: the `gts6l-24.0-20261129` release, checked on one SM-T865 (T865XXU6DXE1).
 
 ### Proprietary files extraction
 
-- [x] MUST have a working extraction script. Checked from the stock firmware dump: a fresh run reproduces the files byte for byte.
+- [x] MUST have a working extraction script. Checked from the stock firmware dump: a fresh run reproduces the files byte for byte (SM-T865; the SM-T860 tree was extracted with its script and `--only-target`).
 - [ ] ... that also works from a running LineageOS installation. **Untested.**
 - [x] SHOULD use `tools/extract-utils`.
-- [x] MUST take the files from the same device's public firmware (T865XXU6DXE1).
+- [ ] MUST take the files from the same device's public firmware. SM-T865: T865XXU6DXE1. SM-T860: its own files from T860XXU5DXJ1, but the files shared by both models come from the SM-T865 firmware; 12 of them differ from the SM-T860's copies, among them the audio HAL library (**deviation**). `vendor/bin/factory.ssc` and the feature list `floating_feature.xml` come from each model's own firmware.
 - [x] MUST note the source of un-pinned files in the lists.
 - [x] MUST NOT include Megvii or SenseTime blobs. None found by file name.
 
 ### CVE
 
-- [ ] MUST have patches for high-profile vulnerabilities; SHOULD receive regular kernel patches. The kernel is merged up to 4.14.357 (OpenELA); **no separate audit** of individual CVEs.
+- [ ] MUST have patches for high-profile vulnerabilities; SHOULD receive regular kernel patches. The kernel is merged up to 4.14.357 (OpenELA), plus the fix for CVE-2024-43047 (FastRPC); **no systematic audit** of individual CVEs.
 
 ### Firmware
 
-- [ ] MUST assert on known working firmware. **Not met**: nothing checks the bootloader or modem version at install; the README states the requirement (T865XXU6DXE1).
+- [ ] MUST assert on known working firmware. **Not met**: nothing checks the bootloader or modem version at install; the README names the tested firmware (T865XXU6DXE1, T860XXS5DWH1). The update package does refuse the other model.
 
 ### exFAT
 
