@@ -3,19 +3,25 @@
 # SPDX-FileCopyrightText: 2026 lunar-seal
 # SPDX-License-Identifier: Apache-2.0
 #
-# Fetch the stock firmware for the Galaxy Tab S6 LTE (SM-T865) from Samsung's
-# update servers, unpack its vendor image and run the LineageOS extraction
-# scripts on it. Nothing is redistributed: the files go straight from Samsung
-# into vendor/samsung/ of your source tree.
+# Fetch the stock firmware for the Galaxy Tab S6 LTE (SM-T865) or Wi-Fi (SM-T860)
+# from Samsung's update servers, unpack its vendor image and run the LineageOS
+# extraction scripts on it. Nothing is redistributed: the files go straight from
+# Samsung into vendor/samsung/ of your source tree.
+#
+# The files shared by both models (vendor/samsung/sm8150-common) and those of the
+# SM-T865 come from the SM-T865 firmware. For the Wi-Fi model, run the script a
+# second time with DEVICE=gts6lwifi: that run takes only the SM-T860's own files
+# from the SM-T860 firmware.
 #
 # Usage:  extract-stock-blobs.sh <lineage source tree> [firmware.zip]
 #
-#   firmware.zip   an already downloaded SM-T865 firmware package; skips the
-#                  download (about 6 GB)
+#   firmware.zip   an already downloaded firmware package of the model; skips
+#                  the download (about 6 GB)
 #
 # Environment:
+#   DEVICE   gts6l (default) or gts6lwifi
 #   REGION   CSC region to download for (default DBT)
-#   WORKDIR  where to download and unpack (default ./gts6l-firmware, ~12 GB).
+#   WORKDIR  where to download and unpack (default ./$DEVICE-firmware, ~12 GB).
 #            Each run unpacks into a new subdirectory "unpack.XXXXXX"; nothing
 #            that already exists is removed.
 #   ALLOW_OTHER_FIRMWARE=1
@@ -27,18 +33,23 @@
 
 set -euo pipefail
 
-MODEL=SM-T865
-EXPECTED=T865XXU6DXE1          # vendor build the proprietary file lists were made from
-REGION=${REGION:-DBT}
-WORKDIR=$(realpath -m "${WORKDIR:-$PWD/gts6l-firmware}")
-
 die() { echo "error: $*" >&2; exit 1; }
+
+# EXPECTED: vendor build the proprietary file lists were made from
+DEVICE=${DEVICE:-gts6l}
+case "$DEVICE" in
+    gts6l)     MODEL=SM-T865; EXPECTED=T865XXU6DXE1; EXTRACT_ARGS=() ;;
+    gts6lwifi) MODEL=SM-T860; EXPECTED=T860XXU5DXJ1; EXTRACT_ARGS=(--only-target) ;;
+    *)         die "unknown DEVICE '$DEVICE' (gts6l or gts6lwifi)" ;;
+esac
+REGION=${REGION:-DBT}
+WORKDIR=$(realpath -m "${WORKDIR:-$PWD/$DEVICE-firmware}")
 
 [ $# -ge 1 ] || die "usage: $0 <lineage source tree> [firmware.zip]"
 TREE=$(realpath "$1")
 ZIP=${2:-}
 [ -z "$ZIP" ] || ZIP=$(realpath "$ZIP")
-DEVICE_DIR=$TREE/device/samsung/gts6l
+DEVICE_DIR=$TREE/device/samsung/$DEVICE
 [ -x "$DEVICE_DIR/extract-files.py" ] || die "$DEVICE_DIR/extract-files.py not found; run 'repo sync' first"
 
 need="unzip tar lz4 simg2img debugfs python3"
@@ -91,6 +102,6 @@ fi
 
 echo ">> Extracting the proprietary files into $TREE/vendor/samsung"
 cd "$DEVICE_DIR"
-./extract-files.py "$UNPACK/dump"
+./extract-files.py "${EXTRACT_ARGS[@]}" "$UNPACK/dump"
 
 echo ">> Done. The unpacked firmware is in $UNPACK and can be deleted."
