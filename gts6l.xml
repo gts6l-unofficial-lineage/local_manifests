@@ -23,6 +23,14 @@
        needs (git log LineageOS/lineage-24.0..lineage-24.0 in the fork) -->
   <project path="hardware/samsung" name="android_hardware_samsung"
            remote="gts6l" revision="lineage-24.0" />
+  <!-- LineageOS display HAL for the Snapdragon 855 plus this port's commits
+       (git log LineageOS/lineage-24.0-caf-sm8150..lineage-24.0-caf-sm8150 in the
+       fork): the panel HDR mode per kind of HDR content, as on stock, and frames
+       with new HDR10+ metadata prepared on the big CPU cores. It replaces the
+       LineageOS project at the same path -->
+  <remove-project path="hardware/qcom-caf/sm8150/display" />
+  <project path="hardware/qcom-caf/sm8150/display" name="android_hardware_qcom_display"
+           remote="gts6l" revision="lineage-24.0-caf-sm8150" groups="qcom" />
   <!-- GNU ld for the 4.14 kernel (clang compiles, GNU ld links) -->
   <project path="prebuilts/gcc/linux-x86/aarch64/aarch64-linux-android-4.9"
            name="LineageOS/android_prebuilts_gcc_linux-x86_aarch64_aarch64-linux-android-4.9"
