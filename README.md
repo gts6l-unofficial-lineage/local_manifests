@@ -1,12 +1,13 @@
-# Unofficial LineageOS 24.0 for Samsung Galaxy Tab S6 LTE (gts6l, SM-T865)
+# Unofficial LineageOS 24.0 for the Samsung Galaxy Tab S6 (SM-T860/gts6lwifi, SM-T865/gts6l)
 
 ## Some Human-Written Words
 
 Heya! This is LineageOS 24.0, with a modified version of the original 4.14 kernel.
-I let Claude make this, with some input on design decisions and what existing work to base this on.
+Currently tested on SM-T860 and SM-T865, if you have any other SM-T86x variant, feel free to open an issue and report what's broken.
 
-Please do not use this for anything important yet, this may lose all your data, randomly crash, or explode your tablet.
-But in my experience, it's fairly usable and seems to be better than GSIs.
+This completely written by Claude, with my input being design decisions and what existing work to base this on.
+
+In my experience, it's fairly usable and seems to be better than GSIs.
 Find a table further below on what is confirmed to be good, what's not and what's untested.
 
 If you encounter any bugs or find anything wrong with this, please create an issue, so it can be fixed.
@@ -16,7 +17,7 @@ If you want to contribute and help to make this better, I'd be happy to hear fro
 
 ### Status updated by me
 
-Working like Stock: 
+Expected to work like Stock: 
 
 - Wi-Fi
 - Speakers
@@ -27,12 +28,13 @@ Working like Stock:
 - Sensors (gyro, accelerometer, magnetometer, light)
 - Battery Life feels same as stock (idle drain and in use)
 - Fingerprint Sensor
-- Widevine L1
+- Widevine L1 (Tested with Amazon Prime Video)
 - Microphones
-- Display (Color, Auto Brightness, Sun Boost, HDR)
+- Display (Color, Auto Brightness, Sun Boost)
+- HDR, HDR10+ 
 - Performance: CPU Governor, CPU/GPU/Mem/UFS Boost
 
-Works, but not exactly like stock
+Works, but known gaps exist:
 
 - Cameras (missing image/video processing)
 - Bluetooth audio (missing codec: aptx Adaptive)
@@ -40,11 +42,16 @@ Works, but not exactly like stock
 
 Nits (minor issues):
 
-- Reading Fingerprint Sensor brightens the whole screen
+- During fingerprint sensor activation, screen colors slightly shift
+- S-Pen button doesn't work more than 1cm from the screen away (missing Bluetooth connection)
 
 Broken:
 
 - Play Integrity (as all Lineage ROMs) 
+
+More Testing Needed:
+
+- Different HDR Modes with different Apps. Something may be subtly or not so subtly wrong in specific situations; a good starting point would be to enumerate all possible configurations.
 
 Untested:
 
@@ -54,7 +61,6 @@ Untested:
 - USB/Bluetooth Tethering
 - Hardware Video Encoders
 - Display Out over USB-C
-
 
 
 ## Everything below is AI generated.
