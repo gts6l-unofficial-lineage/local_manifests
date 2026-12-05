@@ -189,7 +189,7 @@ checked so far, with this release's build. For the SM-T860 every other `[x]` bel
 - [x] MUST have a working extraction script. Checked from the stock firmware dump: a fresh run reproduces the files byte for byte (SM-T865; the SM-T860 tree was extracted with its script and `--only-target`).
 - [ ] ... that also works from a running LineageOS installation. **Untested.**
 - [x] SHOULD use `tools/extract-utils`.
-- [ ] MUST take the files from the same device's public firmware. SM-T865: T865XXU6DXE1. SM-T860: its own files from T860XXU5DXJ1, but the files shared by both models come from the SM-T865 firmware; 12 of them differ from the SM-T860's copies, among them the audio HAL library (**deviation**). `vendor/bin/factory.ssc` and the feature list `floating_feature.xml` come from each model's own firmware.
+- [x] MUST take the files from the same device's public firmware. SM-T865: T865XXU6DXE1. SM-T860: its own files from T860XXU5DXJ1. The common list holds only files that are byte-identical in both models' firmware; every file Samsung builds per model comes from each model's own firmware. `vendor/bin/factory.ssc` and the feature list `floating_feature.xml` come from each model's own firmware.
 - [x] MUST note the source of un-pinned files in the lists.
 - [x] MUST NOT include Megvii or SenseTime blobs. None found by file name.
 
