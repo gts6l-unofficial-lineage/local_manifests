@@ -13,7 +13,6 @@ Find a table further below on what is confirmed to be good, what's not and what'
 If you encounter any bugs or find anything wrong with this, please create an issue, so it can be fixed.
 
 If you want to contribute and help to make this better, I'd be happy to hear from anyone.
-(still need e.g. someone to help test a Wifi Version!)
 
 ### Status updated by me
 
@@ -23,7 +22,6 @@ Expected to work like Stock:
 - Speakers
 - Magnetic cover, double-tap to wake
 - GPS
-- USB-C digital audio out
 - S-Pen Button, Pressure, Tilt (no Samsung Software though)
 - Sensors (gyro, accelerometer, magnetometer, light)
 - Battery Life feels same as stock (idle drain and in use)
@@ -37,17 +35,15 @@ Expected to work like Stock:
 Works, but known gaps exist:
 
 - Cameras (missing image/video processing)
-- Bluetooth audio (missing codec: aptx Adaptive)
+- Bluetooth audio/tethering works (missing audio codec: aptx Adaptive)
 - Hotspot (missing WPA3)
+- USB-C connectivity mostly works: MTP, Tethering, Display out, Digital Audio out (broken: HDMI Audio out)
+- microSD (standard portable mode only, exFAT untested)
 
 Nits (minor issues):
 
-- During fingerprint sensor activation, screen colors slightly shift
+- During fingerprint sensor activation, screen colors slightly shift and night/extra dim mode gets paused
 - S-Pen button doesn't work more than 1cm from the screen away (missing Bluetooth connection)
-
-Broken:
-
-- Play Integrity (as all Lineage ROMs) 
 
 More Testing Needed:
 
@@ -55,13 +51,10 @@ More Testing Needed:
 
 Untested:
 
-- Sim
-- Anything related to microSD Cards
-- MTP
-- USB/Bluetooth Tethering
+- Sim (Cellular Connectivity)
 - Hardware Video Encoders
-- Display Out over USB-C
 
+Doesn't pass Play Integrity as all other Lineage ROMs.
 
 ## Everything below is AI generated.
 
@@ -181,11 +174,13 @@ LineageOS requires of its official devices, plus what else this tablet has.
 | USB-C audio | Digital USB-C headphones and DACs. Passive analog adapters do not work, as on stock (no analog switch in the hardware) |
 | Wi-Fi | Including WPA3 |
 | Wi-Fi hotspot | WPA2, as on stock |
-| Bluetooth | Pairing and audio with SBC, AAC, aptX, aptX HD and LDAC. No aptX Adaptive, as on stock. Samsung's Scalable codec (Galaxy Buds) is missing |
+| Bluetooth | Pairing, tethering and audio with SBC, AAC, aptX, aptX HD and LDAC. No aptX Adaptive, as on stock. Samsung's Scalable codec (Galaxy Buds) is missing |
 | GPS | |
 | PIN, encryption | File-based encryption with the hardware keystore |
 | Sensors | Accelerometer, gyroscope, magnetometer, light sensor, auto-rotate |
-| microSD | FAT32 cards |
+| microSD | FAT32 cards as portable storage |
+| MTP, PTP | File transfer over USB-C with file managers (KDE, GNOME, Windows); command-line tools that reset the USB port first (aft-mtp-mount, go-mtpfs) do not connect |
+| USB tethering | |
 | Google apps | When sideloaded; kept across updates |
 | Battery life | Idle drain and use feel the same as stock; not measured |
 
@@ -193,15 +188,17 @@ LineageOS requires of its official devices, plus what else this tablet has.
 
 | Function | Notes |
 |---|---|
-| Fingerprint sensor | Unlocks as on stock: green circle lit at 500 nits, the rest of the screen keeps its brightness. While the finger is on the sensor, colourful content on the rest of the screen shifts colour slightly (whites and greys do not). Stock hides this with Samsung's UI framework; there is no easy fix |
+| Fingerprint sensor | Unlocks as on stock: green circle lit at 500 nits, the rest of the screen keeps its brightness. While the finger is on the sensor, colourful content on the rest of the screen shifts colour slightly (whites and greys do not), and Night Light, Extra dim and the colour mode pause. Stock hides this with Samsung's UI framework; there is no easy fix |
 | Cameras | Front, rear and ultra-wide, photo and video, with Samsung's camera driver and tuning. Samsung's multi-frame HDR and scene optimiser are part of its camera app and missing; night mode needs Samsung's app to switch it on. Samsung's camera modes are missing |
 | LiveDisplay | Samsung screen modes, outdoor (sunlight) mode and adaptive backlight; colour calibration is not offered |
 | Grip sensors | Work, but nothing uses them: stock lowers the radio transmit power while the tablet is held |
+| USB-C display output | Video over DisplayPort alt mode (HDMI adapters with DP alt mode): extended display, or mirrored with Settings > Connected devices > External display > Mirror. Audio stays on the tablet's speakers. No DeX |
 | Dolby Vision | No Dolby Vision decoder, as on stock: video with an HDR10-compatible base layer (profile 8.1) plays as HDR10 |
 
 ### Known issues
 
-- Fingerprint: the colour shift described above.
+- Fingerprint: the colour shift and colour-transform pause described above.
+- USB-C display output: no audio over HDMI/DisplayPort.
 - HDR10+: dark scenes showed banding in earlier testing with the panel's HDR10+ mode.
   This release uses that mode again, as stock does, now with dithering; it has not been
   compared on enough material yet.
@@ -219,8 +216,7 @@ LineageOS requires of its official devices, plus what else this tablet has.
 ### Untested
 
 Calls, mobile data, SMS and emergency calls (SM-T865; no working SIM); exFAT microSD cards
-and adoptable storage; MTP file transfer; USB and Bluetooth tethering; USB-C display
-output; hardware video encoding other than H.264; fast charging and charging control; the
+and adoptable storage; hardware video encoding other than H.264; fast charging and charging control; the
 keyboard cover. On the SM-T860 also
 everything not named at the top of this section.
 

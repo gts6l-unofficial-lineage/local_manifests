@@ -24,7 +24,6 @@ checked so far, with this release's build. For the SM-T860 every other `[x]` bel
 | In-call audio | SM-T865: untested (no SIM); microphones record through Samsung's audio HAL with the stock calibration. SM-T860: n/a |
 | Mobile data, calls, emergency calls | SM-T865: untested (no SIM). SM-T860: n/a |
 | SM-T860 as a whole | Most functions not yet checked one by one on that model |
-| USB tethering, MTP | Untested |
 | Firmware assert | Missing: the build installs on any firmware (it does check the model) |
 | `lineage.dependencies` | Names repositories that are not in the LineageOS organisation |
 | Copyright headers | Port-written files name their author, not The LineageOS Project |
@@ -67,8 +66,8 @@ checked so far, with this release's build. For the SM-T860 every other `[x]` bel
 
 ### USB
 
-- [ ] MUST support file access via MTP. **Untested.**
-- [ ] MUST support USB tethering if stock did. **Untested.**
+- [x] MUST support file access via MTP. AOSP MTP driver; file managers work, tools that reset the USB port first do not.
+- [x] MUST support USB tethering if stock did. Owner-tested.
 
 ### GPS
 
@@ -78,7 +77,7 @@ checked so far, with this release's build. For the SM-T860 every other `[x]` bel
 
 - [x] MUST support Bluetooth. Pairing and audio checked.
 - [x] MUST report the same MAC address as stock. The factory address from the EFS partition, checked on the SM-T865.
-- [ ] SHOULD support Bluetooth tethering. **Untested.**
+- [x] SHOULD support Bluetooth tethering. Owner-tested.
 - [x] SHOULD support the aptX variants stock supports. Stock has aptX only of these; aptX and aptX HD work here. aptX Adaptive and aptX TWS+ are not in stock either.
 
 ### Camera
@@ -100,7 +99,7 @@ checked so far, with this release's build. For the SM-T860 every other `[x]` bel
 
 - [x] MUST use the stock resolution (1600x2560).
 - [x] SHOULD use the stock density (360).
-- [ ] SHOULD support USB display output (DisplayPort over USB-C). **Untested.**
+- [ ] SHOULD support USB display output (DisplayPort over USB-C). Video works (extended or mirrored); **no audio** over HDMI/DisplayPort.
 - [x] SHOULD support HDR10 playback. HDR10 and HDR10+ at up to 500 nits with per-scene HDR10+ tone mapping, also with Widevine L1 (Prime Video). The panel's HDR mode is chosen per content as on stock: HDR10+ the HDR10+ mode (with dithering), HDR10 mastered above 1000 nits and HLG the general HDR mode, other HDR10 the calibrated 1000-nit mode. Dark HDR10+ scenes showed banding in earlier testing with the HDR10+ mode; with dithering it has not been compared on enough material yet. No Dolby Vision decoder, as on stock.
 
 ### NFC, IR
@@ -195,7 +194,7 @@ checked so far, with this release's build. For the SM-T860 every other `[x]` bel
 
 ### CVE
 
-- [ ] MUST have patches for high-profile vulnerabilities; SHOULD receive regular kernel patches. The kernel is merged up to 4.14.357 (OpenELA), plus the fix for CVE-2024-43047 (FastRPC); **no systematic audit** of individual CVEs.
+- [ ] MUST have patches for high-profile vulnerabilities; SHOULD receive regular kernel patches. The kernel is merged up to 4.14.357 (OpenELA), plus backported fixes for the CVEs found reachable on this device (each commit names its CVE) and Qualcomm GPU/FastRPC driver fixes; the 2025-2026 kernel CVE feed was triaged by script and the app-reachable ones read by hand. Vendor firmware and remaining driver CVEs are not covered.
 
 ### Firmware
 
