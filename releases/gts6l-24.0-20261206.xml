@@ -1283,7 +1283,7 @@
   <project name="android_device_samsung_gts6lwifi" path="device/samsung/gts6lwifi" remote="gts6l" revision="f66b147c7176df86e3b59e37071534466d2cf8d6" upstream="lineage-24.0"/>
   <project name="android_device_samsung_sm8150-common" path="device/samsung/sm8150-common" remote="gts6l" revision="9bc4c1fbc80c73219a1e164c35dafc25ff1a0f55" upstream="lineage-24.0"/>
   <project name="android_kernel_samsung_sm8150" path="kernel/samsung/sm8150" remote="gts6l" revision="fc806e2f161837032446b04207493dbf44ad94dc" upstream="lineage-24.0"/>
-  <project name="android_kernel_samsung_sm8150" path="kernel/samsung/sm8150-ksu" remote="gts6l" revision="7dbfd2a06076c3aef1e0067e3ca26021c5a7dbfa" upstream="lineage-24.0-ksu"/>
+  <project name="android_kernel_samsung_sm8150" path="kernel/samsung/sm8150-ksu" remote="gts6l" revision="88dae862be7317a3edea76b6180fe511f30f6904" upstream="lineage-24.0-ksu"/>
   <!-- LineageOS projects with the port's commits on top -->
   <project name="android_hardware_samsung" path="hardware/samsung" remote="gts6l" revision="8a1779b13b8d90d039c8103c7ff4575cad40b4f8" upstream="lineage-24.0"/>
   <project name="android_hardware_qcom_display" path="hardware/qcom-caf/sm8150/display" remote="gts6l" revision="549de67af1ed60e8b30e11fbcad332193d60a6b8" upstream="lineage-24.0-caf-sm8150" groups="qcom"/>

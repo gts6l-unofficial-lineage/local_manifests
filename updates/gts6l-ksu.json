@@ -1,5 +1,20 @@
 [
   {
+    "datetime": 1796575208,
+    "files": [
+      {
+        "filename": "lineage-24.0-20261206-UNOFFICIAL-KSU-gts6l.zip",
+        "os_patch_level": "2026-11-01",
+        "os_sdk_level": 37,
+        "sha256": "9d79a8c67291f5c955a225585e10f8e89d6557416ee1ad8ba7197c10509337e1",
+        "size": 1186025940,
+        "url": "https://github.com/gts6l-unofficial-lineage/local_manifests/releases/download/gts6l-24.0-20261206/lineage-24.0-20261206-UNOFFICIAL-KSU-gts6l.zip"
+      }
+    ],
+    "type": "UNOFFICIAL",
+    "version": "24.0"
+  },
+  {
     "datetime": 1796478127,
     "files": [
       {
