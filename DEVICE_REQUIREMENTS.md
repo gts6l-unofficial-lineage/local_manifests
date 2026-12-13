@@ -7,7 +7,7 @@ Source: [LineageOS Device Support Requirements](https://github.com/LineageOS/cha
 (as of 2026-11-27, licensed CC-BY-3.0). The requirement texts are shortened; the original
 is authoritative. MUST / SHOULD / MAY are used as in that document.
 
-State: the `gts6l-24.0-20261205` release, checked on one SM-T865 (`gts6l`, T865XXU6DXE1).
+State: the `gts6l-24.0-20261213` release, checked on one SM-T865 (`gts6l`, T865XXU6DXE1).
 The Wi-Fi model SM-T860 (`gts6lwifi`, one tablet on T860XXS5DWH1) runs the same code
 without the mobile radio: the items apply to it as well unless a note says otherwise, but
 on it only installation, boot, Wi-Fi, Google apps and the KernelSU-Next variant have been
@@ -126,7 +126,7 @@ checked so far, with this release's build. For the SM-T860 every other `[x]` bel
 ### Accessories
 
 - [x] SHOULD support proprietary accessories: S Pen and book cover work.
-- [ ] S Pen Bluetooth remote: LineageOS S Pen Air Gestures is included (off by default; unlike stock it needs Bluetooth on) but **does not connect** (tested on the SM-T865): no remote button, air gestures, battery level or pen charging over Bluetooth. Writing, pressure, hover, tilt and the side button near the screen (within about 1 cm) work. Keyboard cover: **untested**. DeX: Samsung software, not available.
+- [ ] S Pen Bluetooth remote: LineageOS S Pen Air Gestures is included (off by default; unlike stock it needs Bluetooth on) but **does not connect** (tested on the SM-T865): no remote button, air gestures, battery level or pen charging over Bluetooth; while it is switched on, the tablet retries the connection about every 30 seconds. Writing, pressure, hover, tilt and the side button near the screen (within about 1 cm) work. Keyboard cover: **untested**. DeX: Samsung software, not available.
 
 ### Hardware deviations
 
@@ -167,7 +167,7 @@ checked so far, with this release's build. For the SM-T860 every other `[x]` bel
 
 ### Updater
 
-- [x] MUST support updates through the Updater app and the documented recovery. Both checked on the SM-T865: recovery sideload, and an update from `20261127` to `20261128` through the Updater app. SM-T860: recovery sideload checked; the Updater has had no update to offer yet.
+- [x] MUST support updates through the Updater app and the documented recovery. Both checked on the SM-T865: recovery sideload, and an update from `20261127` to `20261128` through the Updater app. SM-T860: recovery sideload, and an update from `20261130` to `20261205` (KSU variant) through the Updater app.
 
 ### FRP
 
@@ -194,7 +194,7 @@ checked so far, with this release's build. For the SM-T860 every other `[x]` bel
 
 ### CVE
 
-- [ ] MUST have patches for high-profile vulnerabilities; SHOULD receive regular kernel patches. The kernel is merged up to 4.14.357 (OpenELA), plus backported fixes for the CVEs found reachable on this device (each commit names its CVE) and Qualcomm GPU/FastRPC driver fixes; the 2025-2026 kernel CVE feed was triaged by script and the app-reachable ones read by hand. Vendor firmware and remaining driver CVEs are not covered.
+- [ ] MUST have patches for high-profile vulnerabilities; SHOULD receive regular kernel patches. The kernel is merged up to 4.14.357 (OpenELA), plus backported fixes for the CVEs found reachable on this device (each commit names its CVE) and Qualcomm driver fixes (GPU, FastRPC, Wi-Fi, audio, camera, video); the 2025-2026 kernel CVE feed was triaged by script and the app-reachable ones read by hand. Vendor firmware and remaining driver CVEs are not covered.
 
 ### Firmware
 

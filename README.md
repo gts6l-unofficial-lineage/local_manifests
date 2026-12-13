@@ -150,7 +150,7 @@ Everything else is unmodified LineageOS 24.0.
 
 ## Status
 
-As of the `gts6l-24.0-20261206` release. Tested on one SM-T865 (T865XXU6DXE1 bootloader
+As of the `gts6l-24.0-20261213` release. Tested on one SM-T865 (T865XXU6DXE1 bootloader
 and firmware) and one SM-T860 (T860XXS5DWH1). The tables describe the SM-T865, where
 every entry was checked; it runs this release's build. The SM-T860 was tested with this
 release's build as well. It runs the same code without the mobile radio; on it,
@@ -204,6 +204,8 @@ LineageOS requires of its official devices, plus what else this tablet has.
   compared on enough material yet.
 - Dolby Vision profile 7 does not play in players based on ExoPlayer (they find no
   decoder and do not fall back); VLC plays such files.
+- S Pen Air Gestures: while the setting is switched on, the tablet tries to reach the pen
+  about every 30 seconds, also with the screen off, and never connects. Leave it off.
 
 ### Not working
 
