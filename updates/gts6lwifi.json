@@ -1,5 +1,20 @@
 [
   {
+    "datetime": 1797175892,
+    "files": [
+      {
+        "filename": "lineage-24.0-20261213-UNOFFICIAL-gts6lwifi.zip",
+        "os_patch_level": "2026-11-01",
+        "os_sdk_level": 37,
+        "sha256": "b22a03c4a0c81e08bcbc6c2aca1e198338541afb40b78322666131b792e9e00d",
+        "size": 1172590274,
+        "url": "https://github.com/gts6l-unofficial-lineage/local_manifests/releases/download/gts6l-24.0-20261213/lineage-24.0-20261213-UNOFFICIAL-gts6lwifi.zip"
+      }
+    ],
+    "type": "UNOFFICIAL",
+    "version": "24.0"
+  },
+  {
     "datetime": 1796575989,
     "files": [
       {
