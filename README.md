@@ -45,6 +45,11 @@ Nits (minor issues):
 - During fingerprint sensor activation, screen colors slightly shift and night/extra dim mode gets paused
 - S-Pen button doesn't work more than 1cm from the screen away (missing Bluetooth connection)
 
+Broken:
+
+- Bluetooth Call Audio/Microphone for Discord, Whatsapp etc. does not work
+- Face Unlock
+
 More Testing Needed:
 
 - Different HDR Modes with different Apps. Something may be subtly or not so subtly wrong in specific situations; a good starting point would be to enumerate all possible configurations.
