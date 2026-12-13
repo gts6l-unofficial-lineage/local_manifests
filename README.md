@@ -281,12 +281,12 @@ them, clone this repository somewhere outside `.repo` (not into `.repo/local_man
 the pinned manifest is complete) and:
 
     repo init -u https://github.com/LineageOS/android.git -b lineage-24.0 --git-lfs
-    cp /path/to/local_manifests/releases/gts6l-24.0-20261206.xml .repo/manifests/
-    repo init -m gts6l-24.0-20261206.xml
+    cp /path/to/local_manifests/releases/gts6l-24.0-20261213.xml .repo/manifests/
+    repo init -m gts6l-24.0-20261213.xml
     repo sync
     /path/to/local_manifests/extract-stock-blobs.sh . /path/to/T865XXU6DXE1-firmware.zip
     DEVICE=gts6lwifi /path/to/local_manifests/extract-stock-blobs.sh . /path/to/T860XXU5DXJ1-firmware.zip
-    (cd vendor/samsung && sha256sum -c --quiet /path/to/local_manifests/releases/gts6l-24.0-20261206.blobs.sha256)
+    (cd vendor/samsung && sha256sum -c --quiet /path/to/local_manifests/releases/gts6l-24.0-20261213.blobs.sha256)
 
 The second extraction is only needed for the SM-T860; without it, the check reports the
 `gts6lwifi/` files as missing. The pinned manifest has both kernels, so the KSU variant is
